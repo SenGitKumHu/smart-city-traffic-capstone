@@ -124,7 +124,39 @@ def weekday_vs_weekend(df, output_folder):
     )
 
 
-#-------------------------------------------
+# Temperature vs Traffic
+
+def temperature_vs_traffic(
+        df,
+        output_folder
+):
+
+    plt.figure(figsize=(8, 5))
+
+    plt.scatter(
+        df["temp"],
+        df["traffic_volume"],
+        alpha=0.3
+    )
+
+    plt.title(
+        "Temperature vs Traffic Volume"
+    )
+
+    plt.xlabel(
+        "Temperature (K)"
+    )
+
+    plt.ylabel(
+        "Traffic Volume"
+    )
+
+    save_figure(
+        output_folder /
+        "temperature_vs_traffic.png"
+    )
+
+
 # Main
 
 def main():
@@ -171,6 +203,11 @@ def main():
     )
 
     weekday_vs_weekend(
+        df,
+        output_folder
+    )
+
+    temperature_vs_traffic(
         df,
         output_folder
     )
