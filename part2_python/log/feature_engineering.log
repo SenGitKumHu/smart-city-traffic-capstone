@@ -1,0 +1,17 @@
+2026-11-29 19:55:36,646 | INFO | Dataset BEFORE feature engineering: 48187 rows, 9 columns
+2026-11-29 19:55:36,672 | INFO | Creating time features
+2026-11-29 19:55:36,672 | INFO | Created feature: hour
+2026-11-29 19:55:36,672 | INFO | Created feature: day_of_week
+2026-11-29 19:55:36,672 | INFO | Created feature: is_weekend
+2026-11-29 19:55:36,672 | INFO | Created cyclical features: hour_sin and hour_cos
+2026-11-29 19:55:36,672 | INFO | Creating weather features
+2026-11-29 19:55:36,672 | INFO | Created weather feature: is_raining
+2026-11-29 19:55:36,672 | INFO | Created weather feature: is_snowing
+2026-11-29 19:55:36,688 | INFO | Created one-hot encoded weather variables
+2026-11-29 19:55:36,688 | INFO | Creating scaled numerical features
+2026-11-29 19:55:36,696 | INFO | Created feature: temp_scaled
+2026-11-29 19:55:36,696 | INFO | Created feature: traffic_scaled
+2026-11-29 19:55:36,696 | INFO | Creating target variable: congestion_category
+2026-11-29 19:55:36,696 | INFO | Created target variable: congestion_category
+2026-11-29 19:55:36,696 | INFO | Dataset AFTER feature engineering: 48187 rows, 30 columns
+2026-11-29 19:55:37,162 | INFO | Feature engineered dataset saved to C:\Users\senkn\OneDrive\Documents\GitHub\smart-city-traffic-capstone\part2_python\data\traffic_features.csv
