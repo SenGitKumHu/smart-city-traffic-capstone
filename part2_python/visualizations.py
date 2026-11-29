@@ -88,6 +88,43 @@ def traffic_by_hour(df, output_folder):
         "traffic_by_hour.png"
     )
 
+
+# Weekday vs Weekend
+
+def weekday_vs_weekend(df, output_folder):
+
+    traffic = (
+        df.groupby("is_weekend")
+        ["traffic_volume"]
+        .mean()
+    )
+
+    plt.figure(figsize=(6, 5))
+
+    traffic.index = [
+        "Weekday",
+        "Weekend"
+    ]
+
+    traffic.plot(
+        kind="bar"
+    )
+
+    plt.title(
+        "Average Traffic: Weekday vs Weekend"
+    )
+
+    plt.ylabel(
+        "Traffic Volume"
+    )
+
+    save_figure(
+        output_folder /
+        "weekday_vs_weekend.png"
+    )
+
+
+#-------------------------------------------
 # Main
 
 def main():
@@ -129,6 +166,11 @@ def main():
     )
 
     traffic_by_hour(
+        df,
+        output_folder
+    )
+
+    weekday_vs_weekend(
         df,
         output_folder
     )
