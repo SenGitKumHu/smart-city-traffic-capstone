@@ -1,32 +1,31 @@
 """
-traffic_cli.py
-Mini Traffic Analytics Application
-Commands:
-1. traffic_at
-2. high_traffic
-3. weekday_weekend
-4. travel_times
-Logging Requirements:
-- Log command name and arguments (INFO)
-- Log invalid user input (ERROR)
+Task 3 - Traffic Pattern Visualisation
 """
 
 import argparse
 import logging
+from pathlib import Path
+
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 # --------------------------------------------------
 # Logger
 # --------------------------------------------------
-logger = logging.getLogger(__name__)
+
+logger = logging.getLogger("Trfic Pattr Vishu")
+
 
 def configure_logging(log_file):
+
     logger.setLevel(logging.INFO)
+
     logger.handlers.clear()
     logger.propagate = False
+
     formatter = logging.Formatter(
-        "%(asctime)s | %(levelname)s | %(message)s"
+       "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
     )
 
     file_handler = logging.FileHandler(
@@ -44,156 +43,139 @@ def configure_logging(log_file):
     logger.addHandler(console_handler)
 
 
-# Command 1
-# Query Traffic at DateTime
+# --------------------------------------------------
+# Save Figure Helper
+# --------------------------------------------------
 
-def traffic_at(df, datetime_value):
+def save_figure(filepath):
 
-    try:
-        query_time = pd.to_datetime(datetime_value)
-    except ValueError:
+    plt.tight_layout()
+    plt.savefig(filepath)
 
-        logger.error(
-            "Invalid date supplied: %s",
-            datetime_value
-        )
-
-        print(
-            "ERROR: Invalid date format. "
-            "Use YYYY-MM-DD HH:MM:SS"
-        )
-        return
-
-    result = df[
-        df["date_time"] == query_time
-    ]
-
-    if result.empty:
-
-        print(
-            "No traffic record found."
-        )
-
-    else:
-
-        print(result[
-            [
-                "date_time",
-                "traffic_volume",
-                "weather_main"
-            ]
-        ])
-
-
-
-# Command 2
-# High Traffic Periods
-
-
-def high_traffic(df):
-
-    threshold = (
-        df["traffic_volume"]
-        .quantile(0.75)
+    logger.info(
+        "Figure saved successfully: %s",
+        filepath
     )
 
-    result = df[
-        df["traffic_volume"]
-        >= threshold
-    ]
-
-    print("\nHigh Traffic Records")
-    print(result[
-        [
-            "date_time",
-            "traffic_volume"
-        ]
-    ].head(20))
+    plt.close()
 
 
-# Command 3
+
+# Traffic by Hour
+
+def traffic_by_hour(df, output_folder):
+
+    hourly = (
+        df.groupby("hour")["traffic_volume"]
+        .mean()
+    )
+
+    plt.figure(figsize=(8, 5))
+
+    hourly.plot(
+        marker="o"
+    )
+
+    plt.title(
+        "Average Traffic Volume by Hour"
+    )
+
+    plt.xlabel("Hour of Day")
+    plt.ylabel("Traffic Volume")
+
+    save_figure(
+        output_folder /
+        "traffic_by_hour.png"
+    )
+
+
 # Weekday vs Weekend
 
+def weekday_vs_weekend(df, output_folder):
 
-def weekday_vs_weekend(df):
-
-    result = (
+    traffic = (
         df.groupby("is_weekend")
         ["traffic_volume"]
         .mean()
     )
 
-    result.index = [
+    plt.figure(figsize=(6, 5))
+
+    traffic.index = [
         "Weekday",
         "Weekend"
     ]
 
-    print("\nAverage Traffic")
-
-    print(result)
-
-
-
-# Command 4
-# Recommended Travel Times
-
-
-def recommended_travel_times(df):
-
-    hourly = (
-        df.groupby("hour")
-        ["traffic_volume"]
-        .mean()
+    traffic.plot(
+        kind="bar"
     )
 
-    lowest_hours = (
-        hourly
-        .sort_values()
-        .head(5)
+    plt.title(
+        "Average Traffic: Weekday vs Weekend"
     )
 
-    print(
-        "\nRecommended Travel Hours "
-        "(Lowest Traffic)"
+    plt.ylabel(
+        "Traffic Volume"
     )
 
-    print(lowest_hours)
+    save_figure(
+        output_folder /
+        "weekday_vs_weekend.png"
+    )
 
 
-# --------------------------------------------------
+# Temperature vs Traffic
+
+def temperature_vs_traffic(
+        df,
+        output_folder
+):
+
+    plt.figure(figsize=(8, 5))
+
+    plt.scatter(
+        df["temp"],
+        df["traffic_volume"],
+        alpha=0.3
+    )
+
+    plt.title(
+        "Temperature vs Traffic Volume"
+    )
+
+    plt.xlabel(
+        "Temperature (K)"
+    )
+
+    plt.ylabel(
+        "Traffic Volume"
+    )
+
+    save_figure(
+        output_folder /
+        "temperature_vs_traffic.png"
+    )
+
+
 # Main
-# --------------------------------------------------
 
 def main():
 
-    parser = argparse.ArgumentParser(
-        description="Traffic Analytics CLI"
-    )
+    parser = argparse.ArgumentParser()
 
     parser.add_argument(
-        "--data",
+        "--input",
         required=True
     )
 
     parser.add_argument(
-        "--command",
-        required=True,
-        choices=[
-            "traffic_at",
-            "high_traffic",
-            "weekday_weekend",
-            "travel_times"
-        ]
-    )
-
-    parser.add_argument(
-        "--datetime",
-        help="Date time for traffic_at command"
+        "--output-folder",
+        required=True
     )
 
     parser.add_argument(
         "--log-file",
-        default="logs/traffic_cli.log"
+        default="logs/visualisations.log"
     )
 
     args = parser.parse_args()
@@ -202,38 +184,37 @@ def main():
         args.log_file
     )
 
-    logger.info(
-        "Command invoked: %s | Arguments: %s",
-        args.command,
-        vars(args)
+    output_folder = Path(
+        args.output_folder
+    )
+
+    output_folder.mkdir(
+        parents=True,
+        exist_ok=True
     )
 
     df = pd.read_csv(
-        args.data
+        args.input
     )
 
-    df["date_time"] = pd.to_datetime(
-        df["date_time"]
+    traffic_by_hour(
+        df,
+        output_folder
     )
 
-    if args.command == "traffic_at":
+    weekday_vs_weekend(
+        df,
+        output_folder
+    )
 
-        traffic_at(
-            df,
-            args.datetime
-        )
+    temperature_vs_traffic(
+        df,
+        output_folder
+    )
 
-    elif args.command == "high_traffic":
-
-        high_traffic(df)
-
-    elif args.command == "weekday_weekend":
-
-        weekday_vs_weekend(df)
-
-    elif args.command == "travel_times":
-
-        recommended_travel_times(df)
+    logger.info(
+        "All visualisations created successfully."
+    )
 
 
 if __name__ == "__main__":
