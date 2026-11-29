@@ -1,0 +1,27 @@
+2026-11-29 18:32:23 | __main__ | INFO | Loaded raw data successfully: 48204 rows and 9 columns
+2026-11-29 18:32:23 | __main__ | INFO | Schema validation passed: all 9 expected columns are present
+2026-11-29 18:32:23 | __main__ | WARNING | Modified 48143 rows: missing holiday values standardised to 'No Holiday'
+2026-11-29 18:32:24 | __main__ | INFO | No inconsistent categorical formatting found in holiday
+2026-11-29 18:32:24 | __main__ | INFO | No inconsistent categorical formatting found in weather_main
+2026-11-29 18:32:24 | __main__ | WARNING | Modified 1730 rows: standardised categorical values in weather_description
+2026-11-29 18:32:24 | __main__ | INFO | Parsed date_time successfully: no invalid timestamps found
+2026-11-29 18:32:24 | __main__ | INFO | Numeric validation passed for temp
+2026-11-29 18:32:24 | __main__ | INFO | Numeric validation passed for rain_1h
+2026-11-29 18:32:24 | __main__ | INFO | Numeric validation passed for snow_1h
+2026-11-29 18:32:24 | __main__ | INFO | Numeric validation passed for clouds_all
+2026-11-29 18:32:24 | __main__ | INFO | Numeric validation passed for traffic_volume
+2026-11-29 18:32:24 | __main__ | WARNING | Dropped 17 rows: exact duplicates
+2026-11-29 18:32:24 | __main__ | WARNING | Modified 10 rows in temp: temperature was missing or at/below 0 Kelvin; values set to missing
+2026-11-29 18:32:24 | __main__ | WARNING | Modified 1 rows in rain_1h: rainfall was missing, negative, or above 9,000 mm; values set to missing
+2026-11-29 18:32:24 | __main__ | INFO | Outlier validation passed for snow_1h
+2026-11-29 18:32:24 | __main__ | INFO | Outlier validation passed for clouds_all
+2026-11-29 18:32:24 | __main__ | INFO | Outlier validation passed for traffic_volume
+2026-11-29 18:32:24 | __main__ | WARNING | Imputed 4 rows in temp for month 01 using median 266.830
+2026-11-29 18:32:24 | __main__ | WARNING | Imputed 6 rows in temp for month 02 using median 266.510
+2026-11-29 18:32:24 | __main__ | INFO | Monthly median imputation completed for temp: 10 rows imputed
+2026-11-29 18:32:24 | __main__ | WARNING | Imputed 1 rows in rain_1h for month 07 using median 0.000
+2026-11-29 18:32:24 | __main__ | INFO | Monthly median imputation completed for rain_1h: 1 rows imputed
+2026-11-29 18:32:24 | __main__ | INFO | Monthly median imputation completed for snow_1h: 0 rows imputed
+2026-11-29 18:32:24 | __main__ | INFO | Monthly median imputation completed for clouds_all: 0 rows imputed
+2026-11-29 18:32:24 | __main__ | INFO | Monthly median imputation completed for traffic_volume: 0 rows imputed
+2026-11-29 18:32:24 | __main__ | INFO | Saved cleaned data successfully: 48187 rows and 9 columns to C:\Users\senkn\OneDrive\Documents\GitHub\smart-city-traffic-capstone\part2_python\data\traffic_cleaned.csv
