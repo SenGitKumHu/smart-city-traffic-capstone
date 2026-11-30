@@ -1,0 +1,9 @@
+2026-12-01 01:04:44,149 | INFO | Trn RndFrstMdl | Loading dataset
+2026-12-01 01:04:44,194 | INFO | Trn RndFrstMdl | Dataset loaded successfully (48187 rows, 9 columns)
+2026-12-01 01:04:44,194 | INFO | Trn RndFrstMdl | Creating features
+2026-12-01 01:04:44,235 | INFO | Trn RndFrstMdl | Feature engineering completed
+2026-12-01 01:04:44,244 | INFO | Trn RndFrstMdl | Training rows=38549 Testing rows=9638
+2026-12-01 01:04:44,244 | INFO | Trn RndFrstMdl | Training Random Forest Regressor
+2026-12-01 01:04:46,338 | INFO | Trn RndFrstMdl | Model training completed
+2026-12-01 01:04:46,410 | INFO | Trn RndFrstMdl | Model evaluation completed. MAE=241.73 R2=0.9538
+2026-12-01 01:04:46,594 | INFO | Trn RndFrstMdl | Model saved as traffic_rf.pkl
