@@ -1,0 +1,6 @@
+2026-12-01 00:10:30,885 | INFO | Trf_reco_sys | Loading traffic dataset
+2026-12-01 00:10:30,944 | INFO | Trf_reco_sys | Dataset loaded (48187 rows, 9 columns)
+2026-12-01 00:10:30,970 | INFO | Trf_reco_sys | Time features created
+2026-12-01 00:10:30,994 | INFO | Trf_reco_sys | Traffic trends by hour calculated
+2026-12-01 00:10:30,994 | INFO | Trf_reco_sys | Weather analysis completed
+2026-12-01 00:10:31,010 | INFO | Trf_reco_sys | Recommendations saved to travel_recommendations.csv
