@@ -1,0 +1,10 @@
+2026-11-30 23:07:26,332 | INFO | AI_ML_Flow | Loading dataset
+2026-11-30 23:07:26,370 | INFO | AI_ML_Flow | Dataset loaded successfully (48187 rows, 9 columns)
+2026-11-30 23:07:26,370 | INFO | AI_ML_Flow | Creating features
+2026-11-30 23:07:26,414 | INFO | AI_ML_Flow | Feature engineering completed
+2026-11-30 23:07:26,414 | INFO | AI_ML_Flow | Train=38549 Test=9638
+2026-11-30 23:07:28,979 | INFO | AI_ML_Flow | MLflow experiment started
+2026-11-30 23:07:29,244 | INFO | AI_ML_Flow | Training Random Forest
+2026-11-30 23:07:31,380 | INFO | AI_ML_Flow | Model evaluation complete
+2026-11-30 23:07:31,594 | INFO | AI_ML_Flow | Model saved as traffic_rf.pkl
+2026-11-30 23:07:39,878 | INFO | AI_ML_Flow | Model logged to MLflow
